@@ -1,0 +1,29 @@
+# Netlify 배포 설정 파일
+
+[build]
+  # 빌드 명령어
+  command = "npm run build"
+  # 빌드 결과물 디렉토리
+  publish = "dist"
+  # Netlify Functions 디렉토리
+  functions = "netlify/functions"
+
+[dev]
+  # 로컬 개발 서버 포트
+  port = 8888
+  # Vite 개발 서버 포트
+  targetPort = 5173
+  # 프레임워크 자동 감지
+  framework = "#auto"
+
+# API 엔드포인트 리다이렉트 설정
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA 라우팅을 위한 fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
